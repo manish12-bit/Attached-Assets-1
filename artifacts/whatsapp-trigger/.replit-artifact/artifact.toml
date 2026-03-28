@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "WhatsApp Trigger"
+version = "1.0.0"
+id = "artifacts/whatsapp-trigger"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26267
+
+[services.development]
+run = "pnpm --filter @workspace/whatsapp-trigger run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/whatsapp-trigger", "run", "build" ]
+publicDir = "artifacts/whatsapp-trigger/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26267"
+BASE_PATH = "/"

@@ -8,3 +8,62 @@
 export interface HealthStatus {
   status: string;
 }
+
+/**
+ * Template type
+ */
+export type WhatsAppSendRequestTemplate =
+  (typeof WhatsAppSendRequestTemplate)[keyof typeof WhatsAppSendRequestTemplate];
+
+export const WhatsAppSendRequestTemplate = {
+  PTP: "PTP",
+  RTP: "RTP",
+} as const;
+
+/**
+ * Message language
+ */
+export type WhatsAppSendRequestLanguage =
+  (typeof WhatsAppSendRequestLanguage)[keyof typeof WhatsAppSendRequestLanguage];
+
+export const WhatsAppSendRequestLanguage = {
+  english: "english",
+  hindi: "hindi",
+  telugu: "telugu",
+  gujarati: "gujarati",
+  tamil: "tamil",
+  kannada: "kannada",
+} as const;
+
+export interface WhatsAppSendRequest {
+  /** Template type */
+  template: WhatsAppSendRequestTemplate;
+  /** Message language */
+  language: WhatsAppSendRequestLanguage;
+  /** Recipient phone number */
+  to: string;
+  /** Customer name */
+  name?: string;
+  /** Account number */
+  account_no?: string;
+  /** Amount */
+  amount?: string;
+  /** PTP date (e.g. 28 October) */
+  ptp_date?: string;
+  /** Due day (e.g. Tuesday) */
+  due_day?: string;
+  /** Due date (e.g. 30 October) */
+  due_date?: string;
+}
+
+export type WhatsAppSendResponseRaw = { [key: string]: unknown };
+
+export interface WhatsAppSendResponse {
+  status: string;
+  message_id?: string;
+  raw?: WhatsAppSendResponseRaw;
+}
+
+export interface ErrorResponse {
+  error: string;
+}

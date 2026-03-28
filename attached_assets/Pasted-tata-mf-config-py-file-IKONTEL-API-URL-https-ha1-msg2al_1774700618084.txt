@@ -1,0 +1,195 @@
+tata_mf_config.py file:
+
+IKONTEL_API_URL = "https://ha1.msg2all.com:8443/SALES_WHATSAPP/template_share_3.jsp"
+IKONTEL_VALIDATION_TOKEN = "A@12345"
+IKONTEL_FROM_NUMBER = "8123332909"
+IKONTEL_TIMEOUT_SECONDS = 10
+
+
+# WhatsApp Image URLs
+WHATSAPP_IMAGE_URL_DEFAULT = "https://connect.123ivr.in/whatsapp_upload/img/tcl_pdm_english.jpeg"
+WHATSAPP_IMAGE_URL_HINDI = "https://connect.123ivr.in/whatsapp_upload/img/tcl_pdm_hindi.jpeg"
+
+ENGLISH_CODE = "en"
+HINDI_CODE = "hi"
+TELUGU_CODE = "te"
+GUJARATI_CODE = "gu"
+TAMIL_CODE = "ta"
+KANNADA_CODE = "kn"
+
+# =============================================================================
+# WhatsApp Template Names - PTP Templates
+# =============================================================================
+ENGLISH_TEMPLATE = "any_other_ptp"
+HINDI_TEMPLATE = "any_other_ptp_hindi_001"
+TELUGU_TEMPLATE = "any_other_ptp_telugu1"
+GUJARATI_TEMPLATE = "any_other_ptp_gujarati1"
+TAMIL_TEMPLATE = "any_other_ptp_tamil_01"
+KANNADA_TEMPLATE = "any_other_ptp_kannada_01"
+
+
+# =============================================================================
+# WhatsApp Template Names - RTP Templates
+# =============================================================================
+ENGLISH_RTP_TEMPLATE = "refusal_to_pay"
+HINDI_RTP_TEMPLATE = "refusal_to_pay_hindi"
+TELUGU_RTP_TEMPLATE = "refusal_to_pay_telugu1"
+GUJARATI_RTP_TEMPLATE = "refusal_to_pay_gujarati1"
+TAMIL_RTP_TEMPLATE = "refusal_to_pay_tamil_01"
+KANNADA_RTP_TEMPLATE = "refusal_to_pay_kannada_01"
+
+
+# =============================================================================
+# WhatsApp Template Variable Orders - PTP Templates
+# Maps to request body keys: name, account_no, amount, ptp_date (from ptp_day), due_day, due_date, center_name
+# =============================================================================
+ENGLISH_TEMPLATE_ORDER = ["name", "amount", "account_no", "ptp_date", "ptp_date", "due_day", "due_date"]
+HINDI_TEMPLATE_ORDER = ["name", "account_no", "amount", "ptp_date", "ptp_date", "due_day"]
+TELUGU_TEMPLATE_ORDER = ["name", "account_no", "ptp_date", "amount", "ptp_date", "due_day", "due_date"]
+GUJARATI_TEMPLATE_ORDER = ["name", "amount", "account_no", "ptp_date", "ptp_date", "due_day", "due_date"]
+TAMIL_TEMPLATE_ORDER = ["name", "amount", "account_no", "ptp_date", "ptp_date", "due_day", "due_date"]
+KANNADA_TEMPLATE_ORDER = ["name", "amount", "account_no", "ptp_date", "ptp_date", "due_day", "due_date"]
+
+
+# WhatsApp Template Variable Orders - RTP Templates
+# =============================================================================
+ENGLISH_RTP_TEMPLATE_ORDER = ["name", "amount", "account_no", "due_day", "due_date"]
+HINDI_RTP_TEMPLATE_ORDER = ["name", "amount", "account_no", "due_day", "due_date"]
+TELUGU_RTP_TEMPLATE_ORDER = ["name", "account_no", "amount", "due_day", "due_date"]
+GUJARATI_RTP_TEMPLATE_ORDER = ["name", "account_no", "amount", "due_day", "due_date"]
+TAMIL_RTP_TEMPLATE_ORDER = ["name", "account_no", "amount", "due_day", "due_date"]
+KANNADA_RTP_TEMPLATE_ORDER = ["name", "amount", "account_no", "due_day", "due_date"]
+
+WHATSAPP_IMAGE_URLS = {
+    "english": WHATSAPP_IMAGE_URL_DEFAULT,
+    "hindi": WHATSAPP_IMAGE_URL_HINDI,
+    "telugu": WHATSAPP_IMAGE_URL_DEFAULT,
+    "gujarati": WHATSAPP_IMAGE_URL_DEFAULT,
+    "tamil": WHATSAPP_IMAGE_URL_DEFAULT,
+    "kannada": WHATSAPP_IMAGE_URL_DEFAULT
+}
+
+
+//
+
+About Ikontel API:
+
+POST request:
+
+URL: https://ha1.msg2all.com:8443/SALES_WHATSAPP/template_share_3.jsp
+
+Headers:
+
+Cookie: JSESSIONID=9C0BFC524DCD309EFFAB022B957A23A4
+
+Content-type: application/json
+
+Body would be like this:
+
+{
+  "language_code": "en",
+  "template_name": "any_other_ptp",
+  "variables": [
+    { "text": "Ganesh", "type": "text" },
+    { "text": "2500", "type": "text" },
+    { "text": "5896", "type": "text" },
+    { "text": "28 October", "type": "text" },
+    { "text": "28 October", "type": "text" },
+    { "text": "Tuesday", "type": "text" },
+    { "text": "30 October", "type": "text" }
+  ],
+  "validation_token": "A@12345",
+  "image_file": "https://connect.123ivr.in/whatsapp_upload/img/tcl_pdm_english.jpeg",
+  "pay_url": "aaamBZGoB",
+  "from": "8123332909",
+  "to": "7780416212"
+}
+
+
+
+
+Response:
+
+{
+    "status": "success",
+    "message_id": "wamid.HBgMOTE3NzgwNDE2MjEyFQIAERgSM0Y2MUM4RERGMUU0NjZDQjJCAA=="
+}
+
+
+"language_code": "en",
+  "template_name": "any_other_ptp",
+
+this change as per the language you selected to trigger message in all configs I have given and also the varibales orders for each template 
+//
+
+
+Now I want to build an single PAGE UI where you can trigger WhatsApp manually 
+
+So, create full app with UI please with backend to run:
+
+
+it should be like 
+
+select template in drop down it should show PTP, EOD, RTP
+
+As of now forget EOD// but show it just when any one press it it should like coming soon nothgni else
+
+this three tempaltes to select
+
+and after selecting that :
+
+language also to selct not type:
+
+selct in what language t trigger WhatsApp message:
+
+and they just need to enter this details:
+
+of variables 
+
+["name", "account_no", "amount", "ptp_date", "ptp_date", "due_day"]
+
+as per that language 
+
+and in json body that varibales should be in order 
+
+and all are required if nothgin there UI should show enter all details:
+
+from_number is conatant
+
+so tey will enter ony variable details remaing eeveryhting selct just selct drop down and template
+
+and trigger
+
+and whatever the repsone comeback it should show in UI:
+
+
+//
+
+So, like this build one app for me
+
+for anyone this is the constant link: "aaamBZGoB"
+
+payment link sue that:
+
+
+remebr varibales for each languegs in the same tmepalte order may changes
+
+whtever require for that langaue show them they willenter and while hitting request in backend maintain order in Ui you can show in any order
+
+
+//
+
+So buld this app for me with good UI:
+
+
+
+
+
+
+
+
+
+
+
+
+

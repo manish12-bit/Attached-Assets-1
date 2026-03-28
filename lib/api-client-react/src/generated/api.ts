@@ -5,18 +5,26 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  ErrorResponse,
+  HealthStatus,
+  WhatsAppSendRequest,
+  WhatsAppSendResponse,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
-import type { ErrorType } from "../custom-fetch";
+import type { ErrorType, BodyType } from "../custom-fetch";
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -99,3 +107,90 @@ export function useHealthCheck<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * Sends a WhatsApp message via Ikontel API
+ * @summary Send WhatsApp message
+ */
+export const getSendWhatsAppUrl = () => {
+  return `/api/whatsapp/send`;
+};
+
+export const sendWhatsApp = async (
+  whatsAppSendRequest: WhatsAppSendRequest,
+  options?: RequestInit,
+): Promise<WhatsAppSendResponse> => {
+  return customFetch<WhatsAppSendResponse>(getSendWhatsAppUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(whatsAppSendRequest),
+  });
+};
+
+export const getSendWhatsAppMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof sendWhatsApp>>,
+    TError,
+    { data: BodyType<WhatsAppSendRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof sendWhatsApp>>,
+  TError,
+  { data: BodyType<WhatsAppSendRequest> },
+  TContext
+> => {
+  const mutationKey = ["sendWhatsApp"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof sendWhatsApp>>,
+    { data: BodyType<WhatsAppSendRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return sendWhatsApp(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type SendWhatsAppMutationResult = NonNullable<
+  Awaited<ReturnType<typeof sendWhatsApp>>
+>;
+export type SendWhatsAppMutationBody = BodyType<WhatsAppSendRequest>;
+export type SendWhatsAppMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Send WhatsApp message
+ */
+export const useSendWhatsApp = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof sendWhatsApp>>,
+    TError,
+    { data: BodyType<WhatsAppSendRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof sendWhatsApp>>,
+  TError,
+  { data: BodyType<WhatsAppSendRequest> },
+  TContext
+> => {
+  return useMutation(getSendWhatsAppMutationOptions(options));
+};

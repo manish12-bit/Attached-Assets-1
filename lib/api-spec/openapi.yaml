@@ -1,6 +1,5 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
   description: API specification
@@ -10,6 +9,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: whatsapp
+    description: WhatsApp messaging operations
 paths:
   /healthz:
     get:
@@ -24,6 +25,37 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /whatsapp/send:
+    post:
+      operationId: sendWhatsApp
+      tags: [whatsapp]
+      summary: Send WhatsApp message
+      description: Sends a WhatsApp message via Ikontel API
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WhatsAppSendRequest"
+      responses:
+        "200":
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WhatsAppSendResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: Upstream API error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +65,57 @@ components:
           type: string
       required:
         - status
-
+    WhatsAppSendRequest:
+      type: object
+      properties:
+        template:
+          type: string
+          enum: [PTP, RTP]
+          description: Template type
+        language:
+          type: string
+          enum: [english, hindi, telugu, gujarati, tamil, kannada]
+          description: Message language
+        to:
+          type: string
+          description: Recipient phone number
+        name:
+          type: string
+          description: Customer name
+        account_no:
+          type: string
+          description: Account number
+        amount:
+          type: string
+          description: Amount
+        ptp_date:
+          type: string
+          description: PTP date (e.g. 28 October)
+        due_day:
+          type: string
+          description: Due day (e.g. Tuesday)
+        due_date:
+          type: string
+          description: Due date (e.g. 30 October)
+      required:
+        - template
+        - language
+        - to
+    WhatsAppSendResponse:
+      type: object
+      properties:
+        status:
+          type: string
+        message_id:
+          type: string
+        raw:
+          type: object
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error

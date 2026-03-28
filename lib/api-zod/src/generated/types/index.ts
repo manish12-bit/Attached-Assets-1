@@ -6,4 +6,10 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./errorResponse";
 export * from "./healthStatus";
+export * from "./whatsAppSendRequest";
+export * from "./whatsAppSendRequestLanguage";
+export * from "./whatsAppSendRequestTemplate";
+export * from "./whatsAppSendResponse";
+export * from "./whatsAppSendResponseRaw";

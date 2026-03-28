@@ -14,3 +14,27 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Sends a WhatsApp message via Ikontel API
+ * @summary Send WhatsApp message
+ */
+export const SendWhatsAppBody = zod.object({
+  template: zod.enum(["PTP", "RTP"]).describe("Template type"),
+  language: zod
+    .enum(["english", "hindi", "telugu", "gujarati", "tamil", "kannada"])
+    .describe("Message language"),
+  to: zod.string().describe("Recipient phone number"),
+  name: zod.string().optional().describe("Customer name"),
+  account_no: zod.string().optional().describe("Account number"),
+  amount: zod.string().optional().describe("Amount"),
+  ptp_date: zod.string().optional().describe("PTP date (e.g. 28 October)"),
+  due_day: zod.string().optional().describe("Due day (e.g. Tuesday)"),
+  due_date: zod.string().optional().describe("Due date (e.g. 30 October)"),
+});
+
+export const SendWhatsAppResponse = zod.object({
+  status: zod.string(),
+  message_id: zod.string().optional(),
+  raw: zod.object({}).passthrough().optional(),
+});

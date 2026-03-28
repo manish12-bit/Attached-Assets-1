@@ -1,0 +1,11 @@
+packages:
+  "framer-motion": "For smooth layout animations and entry reveals"
+  "react-hook-form": "For robust form state management and validation"
+  "clsx": "For conditional class merging"
+  "tailwind-merge": "For intelligent Tailwind class merging"
+  "sonner": "For beautiful, modern toast notifications"
+
+notes:
+  - Using direct fetch to /api/whatsapp/send as requested
+  - EOD template selection triggers a toast and displays a 'Coming Soon' UI
+  - Form fields unregister when switching templates/languages to keep payload clean

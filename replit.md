@@ -48,6 +48,19 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 - `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
 - `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
 
+## Artifacts
+
+### `artifacts/whatsapp-trigger` (`@workspace/whatsapp-trigger`)
+
+Single-page React + Vite app for manually triggering WhatsApp messages via the Ikontel API.
+
+- **Template selection**: PTP (Promise to Pay), RTP (Refuse to Pay), EOD (End of Day - Coming Soon)
+- **Language selection**: English, Hindi, Telugu, Gujarati, Tamil, Kannada
+- **Dynamic form fields**: Fields shown and their backend variable order changes per template+language combination
+- **Backend proxy route**: `POST /api/whatsapp/send` in `artifacts/api-server/src/routes/whatsapp.ts`
+- **Ikontel API**: Proxied from server side to avoid CORS, uses hardcoded config constants (URL, token, from number, pay_url)
+- **Response panel**: Shows success (with message_id) or error in a styled card
+
 ## Packages
 
 ### `artifacts/api-server` (`@workspace/api-server`)
