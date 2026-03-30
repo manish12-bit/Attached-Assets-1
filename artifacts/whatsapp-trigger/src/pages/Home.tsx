@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import wordWorksLogo from "@assets/image_1774857190890.png";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageSquare, Send, CheckCircle2, AlertCircle, Clock, Smartphone } from "lucide-react";
 import { toast } from "sonner";
@@ -149,6 +150,14 @@ export default function Home() {
 
   return (
     <div className="min-h-screen w-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-green-50 via-slate-50 to-slate-100 py-12 px-4 sm:px-6 lg:px-8">
+      {/* Top bar with logo */}
+      <div className="absolute top-0 left-0 right-0 px-6 py-4 flex items-center justify-end">
+        <img
+          src={wordWorksLogo}
+          alt="WordWorks AI"
+          className="h-7 object-contain"
+        />
+      </div>
       <div className="max-w-3xl mx-auto space-y-8">
         
         {/* Header */}
