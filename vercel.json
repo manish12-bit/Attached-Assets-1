@@ -1,0 +1,9 @@
+{
+  "buildCommand": "pnpm --filter @workspace/whatsapp-trigger run build",
+  "outputDirectory": "artifacts/whatsapp-trigger/dist/public",
+  "installCommand": "pnpm install",
+  "framework": null,
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
